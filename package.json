@@ -1,0 +1,28 @@
+{
+  "name": "visual-mind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual Mind — Infinite Canvas & Personal Knowledge Management System",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --workspace=@visual-mind/api\" \"npm run dev --workspace=@visual-mind/web\"",
+    "build": "npm run build --workspace=@visual-mind/shared && npm run build --workspace=@visual-mind/api && npm run build --workspace=@visual-mind/web",
+    "typecheck": "npm run typecheck --workspace=@visual-mind/shared && npm run typecheck --workspace=@visual-mind/api && npm run typecheck --workspace=@visual-mind/web",
+    "test": "npm run test --workspace=@visual-mind/shared && npm run test --workspace=@visual-mind/api && npm run test --workspace=@visual-mind/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "npm": "^11.21.3"
+  }
+}

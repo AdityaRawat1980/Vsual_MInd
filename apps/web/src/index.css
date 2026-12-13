@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 165 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 165 25% 10%;
+    --canvas-bg: 160 15% 96%;
+    --canvas-dot: 160 12% 82%;
+    --primary: 41 75% 48%;
+    --primary-foreground: 165 30% 8%;
+    --emerald: 158 64% 40%;
+    --secondary: 160 10% 93%;
+    --secondary-foreground: 165 20% 18%;
+    --muted: 160 10% 94%;
+    --muted-foreground: 165 10% 42%;
+    --accent: 41 60% 92%;
+    --accent-foreground: 41 75% 28%;
+    --destructive: 0 80% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 12% 88%;
+    --input: 160 12% 86%;
+    --ring: 41 75% 48%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Deep Obsidian-Emerald Palette inspired by Visual Mind reference */
+    --background: 164 26% 6%;
+    --foreground: 150 18% 93%;
+    --card: 164 22% 8%;
+    --card-foreground: 150 18% 93%;
+    --canvas-bg: 164 28% 5%;
+    --canvas-dot: 164 22% 16%;
+    --primary: 43 74% 58%;
+    --primary-foreground: 164 35% 7%;
+    --emerald: 158 64% 52%;
+    --secondary: 164 18% 12%;
+    --secondary-foreground: 150 14% 88%;
+    --muted: 164 18% 11%;
+    --muted-foreground: 162 12% 56%;
+    --accent: 43 45% 15%;
+    --accent-foreground: 43 82% 70%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 164 18% 15%;
+    --input: 164 18% 17%;
+    --ring: 43 74% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+/* Canvas background patterns */
+.canvas-bg-dots {
+  background-color: hsl(var(--canvas-bg));
+  background-image: radial-gradient(hsl(var(--canvas-dot)) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+.canvas-bg-grid {
+  background-color: hsl(var(--canvas-bg));
+  background-image:
+    linear-gradient(to right, hsl(var(--canvas-dot) / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--canvas-dot) / 0.5) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.canvas-bg-plain {
+  background-color: hsl(var(--canvas-bg));
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* TipTap editor defaults inside floating panels */
+.ProseMirror {
+  outline: none;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+  height: 0;
+}
+.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding: 0;
+}
+.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
